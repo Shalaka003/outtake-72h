@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The 72-hour deployment — Shalaka Deshpande</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+body.out{--paper:#f6f8fb;--ink:#101f38;--accent:#214fc0;--wash:#e4edff;--line:#cbd6e4;--sub:#475970}
+body.bank{--paper:#faf8f1;--ink:#14342e;--accent:#16604c;--wash:#e1eee4;--line:#ccd6cc;--sub:#475f56}
+main{width:min(1120px,90%);margin:auto}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:16px}header,footer{font-size:14px;padding:22px 0;border-bottom:1px solid var(--line)}footer{border:0;border-top:1px solid var(--line);color:var(--sub);flex-wrap:wrap}
+header strong{font-size:21px;letter-spacing:-.04em}a{color:var(--accent);text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-size:clamp(42px,4.7vw,68px);letter-spacing:-.052em;line-height:1.04;text-wrap:balance}
+.bank h1,.bank h2,.bank .big{font-family:Georgia,serif;font-weight:400}
+h2{font-size:clamp(33px,3.6vw,48px)}h3{font-size:19px;letter-spacing:-.025em}
+p{color:var(--sub);margin-top:12px}small{font-size:13px;color:var(--sub)}.hero{min-height:calc(100svh - 160px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:50px 0}
+.hero p{font-size:18px;margin:22px 0}.primary,button{display:inline-block;background:var(--accent);color:white;font:600 16px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-decoration:none;border:0;border-radius:6px;padding:13px 21px;cursor:pointer}
+button:hover,.primary:hover{filter:brightness(.9)}:focus-visible{outline:3px solid #c67814;outline-offset:4px}
+figure{background:white;border:1px solid var(--line);border-radius:10px;padding:32px}figcaption{font-weight:600;margin-bottom:23px}
+.big{font-size:clamp(43px,5vw,67px);letter-spacing:-.06em;font-weight:650;line-height:1.18;font-variant-numeric:tabular-nums}
+.track{display:flex;gap:3px;height:32px;margin:14px 0 24px}.track i{background:var(--accent);display:block}.track i:nth-child(2){background:#7ba397}.track i:nth-child(3){background:#b6c9bd}.track i:nth-child(4){background:#dce3dd}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding:13px 0}.row b{white-space:nowrap}.mark{color:var(--accent)}
+#lab,#report{border-top:1px solid var(--line);padding:48px 0;scroll-margin-top:0}
+.split{display:grid;grid-template-columns:1fr 1.12fr;gap:7%;align-items:start;margin-top:32px}
+label{display:flex;align-items:flex-start;gap:12px;padding:15px 0;cursor:pointer;border-top:1px solid var(--line)}input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin:3px 0 0}label small{display:block;margin-top:4px;font-size:14px}
+.result{background:var(--wash);padding:26px;border-radius:7px}.result h3{font-size:24px;line-height:1.22}.result .row{font-size:15px;padding:9px 0}.result p{margin:10px 0 15px}.result a{display:inline-block;margin-top:14px;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:16px}summary{padding:15px 0;cursor:pointer;font-weight:600}details p{margin:0 0 14px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px 10px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.notes{margin:23px 0}.notes p{max-width:80ch}.notes b{color:var(--ink)}.report-body{max-width:860px}.report-body h3{margin-top:23px}.report-body p{margin-top:5px}
+.print-only{display:none}.actions{display:flex;gap:23px;align-items:center;margin-top:26px}.actions a{font-size:14px}
+@media(max-width:760px){.hero,.split{grid-template-columns:1fr;gap:28px}.hero{min-height:auto;padding:36px 0}figure,.result{padding:20px}header,footer{font-size:12px;padding:15px 0}header strong{font-size:18px}header span{text-align:right}.hero p{font-size:16px;margin:17px 0}h1{font-size:41px}#lab,#report{padding:30px 0}table{font-size:12px}td,th{overflow-wrap:anywhere}.actions{flex-wrap:wrap}}
+@page{size:letter;margin:.53in}
+@media print{body{background:white!important;font-size:13px}main{width:100%}.hero,#lab,.actions,footer details,.sources{display:none}.print-only{display:block}#report{padding:23px 0;border:0}h2{font-size:37px}header,footer{padding:12px 0}.report-body h3{margin-top:16px}footer{margin-top:6px}.notes{margin:8px 0}.report-body p{line-height:1.35}.report-body p{line-height:1.42}}
+</style>
+<body class="out"><main><header><strong>Outtake</strong><span>Deployment Associate, Post-sales</span></header>
+<section class="hero"><div><h1>Would you trust a quieter alert queue?</h1>
+<p>At launch, six authorized sellers were flagged. At hour 36, the customer asks you to clear every account using those sellers’ names.</p>
+<a href="#lab" class="primary">Test the customer’s fix</a></div>
+<figure><figcaption>Northline Outdoor’s first 72 hours</figcaption>
+<small>Proposed change in alerts on the same 12 cases</small><div class="big">12 → 5</div>
+<div class="track" aria-label="Five alerts remain and seven are suppressed"><i style="width:41.67%"></i><i style="width:58.33%;background:#dbe3f2"></i></div>
+<div class="row"><span>Authorized sellers</span><b>6 cleared</b></div><div class="row"><span>Other suppressed alerts</span><b class="mark">1 to inspect</b></div><small>Fictional customer. Manually labeled replay.</small></figure></section>
+<section id="lab"><h2>Hour 48. Two accounts share a name.</h2><p>Only one appears on the customer’s approved roster. Both display “Summit Supply.”</p>
+<div class="split"><div><form>
+<label><input type="radio" name="rule" value="all"><span><b>Keep every alert</b><small>Baseline before customer feedback</small></span></label>
+<label><input type="radio" name="rule" value="name" checked><span><b>Clear by display name</b><small>The customer’s proposed shortcut</small></span></label>
+<label><input type="radio" name="rule" value="id"><span><b>Match the approved account ID</b><small>Require the right channel and current authorization.</small></span></label>
+<label><input type="checkbox" id="expired"><span>Replay with Summit’s approval expired</span></label>
+</form></div><div class="result" aria-live="polite" id="verdict"></div></div>
+<details><summary>Inspect all 12 labeled cases</summary><table><thead><tr><th>Account</th><th>Display name</th><th>Reviewer label</th><th>Queue</th></tr></thead><tbody id="cases"></tbody></table></details>
+<details><summary>How the replay is scored</summary><p>One account per row on a single social channel. The baseline flags all 12. Six genuine sellers and six confirmed impersonators form a deliberately difficult test set. Precision is confirmed impersonators divided by queued accounts. Recall is queued impersonators divided by all six known impersonators. Expiry changes authorization to clear a seller, while the independent case label stays fixed.</p><p>Approval requires zero known misses, zero expired approvals cleared and fewer than six seller alerts. This small replay cannot estimate live accuracy. Sample cleared accounts independently and reconcile customer reports before expanding.</p></details></section>
+<section id="report"><h2>Hour 72 deployment brief</h2><div class="report-body"><p class="print-only">Northline Outdoor is a fictional customer. This offline exercise uses 12 labeled social accounts.</p>
+<h3>Customer update</h3><p id="customer"></p>
+<h3>What changed</h3><p id="comparison"></p>
+<h3>The Ask</h3><p>Approve a seven-day shadow test of the exact-account rule. The customer supplies a dated roster and a reviewer. The deployment associate replays alerts alongside the existing queue. No live enforcement changes.</p>
+<h3>Acceptance and rollback</h3><p>Have the customer review every proposed clearance. Expand only after at least 30 reviewed clearances, zero confirmed misses and a 25% drop in legitimate seller alerts per 100 reviewed accounts against the parallel baseline. Pause at the first missed threat or expired clearance. Keep the existing review queue if evidence is incomplete.</p>
+<h3>Product handoff</h3><p>Test accounts S01 and X01 together after every roster change. Capture the account ID, channel, approval expiry and rule version behind each decision. If the reviewer cannot reconstruct a clearance, route it to manual review and log the missing evidence for Product.</p>
+<p class="notes"><small>Public context: <a href="https://www.outtake.ai/articles/reduce-false-positives-external-threat-monitoring">Outtake’s false-positive guidance</a> and <a href="https://wf.outtake.ai/case-studies/scicomm-media">Scicomm onboarding</a>. The policies and results here are illustrative.</small></p></div><div class="actions"><button id="print">Print or save this brief</button><a href="#lab" id="reset">Reset scenario</a></div></section>
+<footer><span>Independent work sample by <a href="https://www.linkedin.com/in/shalaka3/">Shalaka Deshpande</a></span><span>Simulated case and proposed criteria</span></footer></main>
+<script>
+const byId=id=>document.getElementById(id);
+document.querySelectorAll('input').forEach(input=>input.addEventListener('change',render));
+byId('reset').onclick=()=>{document.querySelector('form').reset();render()};
+byId('print').onclick=()=>window.print();
+
+const sellers=['Summit Supply','Vale Gear','Field West','Pine House','Elm Outfitters','Peak Goods'];
+const names=[...sellers,'Summit Supply','Northline Support','Northline Deals','Northline Club','NLine Outlet','Northline Shop'];
+const accountId=i=>(i<6?'S':'X')+'0'+(i%6+1);
+const roster=sellers.map((name,i)=>({name,id:accountId(i),channel:'social'}));
+const accounts=names.map((name,i)=>({name,id:accountId(i),channel:'social',threat:i>=6}));
+function render(){
+ const rule=document.querySelector('input[name=rule]:checked').value;
+ const expired=byId('expired').checked;
+ const rows=accounts.map(account=>{
+   const match=roster.find(entry=>entry.id===account.id && entry.channel===account.channel);
+   const approved=match && !(expired && match.id==='S01');
+   const cleared=rule==='id'?Boolean(approved):rule==='name' && sellers.includes(account.name);
+   return {...account,cleared};
+ });
+ const queued=rows.filter(row=>!row.cleared);
+ const caught=queued.filter(row=>row.threat).length;
+ const missed=6-caught;
+ const noise=queued.length-caught;
+ const precision=Math.round(100*caught/queued.length);
+ const action=rule==='id'?'Proceed to shadow testing':rule==='name'?'Reject the name rule':'Keep investigating';
+ const explain=missed?'X01 copied Summit’s display name. The shortcut clears the impersonator along with six sellers.':rule==='all'?'Both S01 and X01 stay in review. All six legitimate sellers still need attention.':expired?'S01 needs renewed approval. X01 stays in review because its ID was never approved.':'Summit Supply’s S01 matches the roster. X01 stays in review despite the identical display name.';
+ byId('verdict').innerHTML='<h3>'+action+'</h3><p>'+explain+'</p><div class="row">Known threats retained<b>'+caught+' of 6</b></div><div class="row">Seller alerts<b>'+noise+' of 6</b></div><div class="row">Queue precision<b>'+precision+'%</b></div><a href="#report">Read the customer update ↓</a>';
+ byId('cases').innerHTML=rows.map(row=>'<tr><td>'+row.id+'</td><td>'+row.name+'</td><td>'+(row.threat?'Impersonator':'Seller')+'</td><td>'+(row.cleared?(row.threat?'Missed':'Cleared'):'Review')+'</td></tr>').join('');
+ byId('customer').textContent=explain+' We recommend matching the channel and permanent account ID against a dated roster. Please confirm Summit’s authorization before the next review.';
+ byId('comparison').textContent='The replay retained '+caught+' of 6 impersonators and queued '+noise+' of the six seller alerts. Clearing by name lifts precision from 50% to 100% while missing one known threat. An exact match keeps all six threats visible'+(expired?' and sends the expired seller back for review.':' and clears all six approved sellers.');
+}
+
+render();
+</script></body></html>
